@@ -1,0 +1,6 @@
+{
+  "name": "Leadttiva",
+  "description": "AI-powered International Market Intelligence, Lead Generation, CRM, and Sales Automation platform that helps digital agencies discover profitable international markets and manage leads.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

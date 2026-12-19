@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User profile with leads, watchlists, businesses, persistent AI user memory settings, and enterprise business memory",
+      "type": "object",
+      "properties": {
+        "leads": { "type": "array", "description": "User CRM leads list" },
+        "watchlist": { "type": "object", "description": "User watchlists for market research" },
+        "businesses": { "type": "array", "description": "User discovered businesses list" },
+        "userMemory": { "$ref": "UserMemory", "description": "Dynamic user memory for informing AI generation logic" },
+        "businessMemory": { "$ref": "EnterpriseBusinessMemory", "description": "Enterprise business memory tracking relationship graphs, timelines, and outcome-based learnings" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "UserMemory": {
+      "title": "User Memory",
+      "description": "User preferences for informing AI personalization and outreach tone",
+      "type": "object",
+      "properties": {
+        "preferredTone": { "type": "string", "enum": ["Professional", "Casual", "Persuasive", "Consultative", "Direct", "Urgent"] },
+        "frequentlyTargetedIndustries": { "type": "array", "description": "List of industry categories" },
+        "proposalFormattingStyle": { "type": "string", "enum": ["Detailed Technical", "Executive Summary First", "Bento Pitch Card", "Problem-Solution Centric"] },
+        "pricingStrategy": { "type": "string", "enum": ["Premium Value-Based", "Competitive Market-Rate", "Tiered Bundling", "Subscription retainer"] },
+        "frequentCountries": { "type": "array", "description": "List of targeted countries" },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      },
+      "required": ["preferredTone", "frequentlyTargetedIndustries", "proposalFormattingStyle", "pricingStrategy"]
+    },
+    "EnterpriseBusinessMemory": {
+      "title": "Enterprise Business Memory",
+      "description": "Permanent enterprise history logs, timeline graphs, and AI outcome-based learning systems",
+      "type": "object",
+      "properties": {
+        "companies": { "type": "object", "description": "Master company records indexed by company name" },
+        "aiConversations": { "type": "array", "description": "AI dialogue and summarized interactions" },
+        "globalWorkflows": { "type": "array", "description": "Workflow execution history logs" }
+      }
+    },
+    "Prompt": {
+      "title": "Prompt",
+      "description": "Stored system prompt configuration with full historical version archives",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique prompt identifier" },
+        "name": { "type": "string", "description": "Human-readable name of prompt template" },
+        "category": { "type": "string", "description": "Grouping category" },
+        "activeVersion": { "type": "number", "description": "Currently active version number" },
+        "enabled": { "type": "boolean", "description": "Whether the prompt is enabled" },
+        "variables": { "type": "array", "description": "Array of string variables that can be injected into this prompt" },
+        "versions": { "type": "array", "description": "Full array of previous versions for rollback support" }
+      },
+      "required": ["id", "name", "category", "activeVersion", "enabled", "variables", "versions"]
+    }
+  },
+  "firestore": {
+    "/user_profiles/{userId}": {
+      "schema": "UserProfile",
+      "description": "Per-user private document containing CRM data and custom AI memory context"
+    },
+    "/prompts/{promptId}": {
+      "schema": "Prompt",
+      "description": "Stored system prompt configuration document containing full versioning history and templates"
+    }
+  }
+}

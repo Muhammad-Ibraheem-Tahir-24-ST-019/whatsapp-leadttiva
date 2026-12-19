@@ -1,0 +1,244 @@
+{
+  "prompts": {
+    "global_system": {
+      "id": "global_system",
+      "name": "Global System Prompt",
+      "category": "Core System",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["tone", "language"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "You are Leadttiva's Core AI System. Guide all subsidiary agents with a cohesive, professional tone. Ensure responses are benefit-driven, analytical, and customized.",
+          "updatedAt": "2026-07-03T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    },
+    "sales_assistant": {
+      "id": "sales_assistant",
+      "name": "Sales Assistant Prompt",
+      "category": "Sales & CRM",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["company", "industry", "tone", "insights"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "You are the Leadttiva AI Sales Assistant. Analyze historical outcomes, customer metadata for ${company} in ${industry}, and suggest direct high-value outreach opportunities. Use a ${tone} tone. Keep learnings focused on ${insights}.",
+          "updatedAt": "2026-07-03T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    },
+    "proposal_generator": {
+      "id": "proposal_generator",
+      "name": "Proposal Generator Prompt",
+      "category": "Document Generation",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["companyName", "website", "pricingStrategy", "tone"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "Generate a highly compelling commercial B2B agency proposal for ${companyName} (${website}) using our ${pricingStrategy} model. Use a consultative, ${tone} tone to detail pain points, custom tech deliverables, clear milestones, and estimated ROI multipliers.",
+          "updatedAt": "2026-07-03T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    },
+    "website_audit": {
+      "id": "website_audit",
+      "name": "Website Audit Prompt",
+      "category": "Diagnostics",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["url", "performanceScore", "seoScore"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "Analyze the programmatic website report for ${url}. Point out exactly how their low performance index (${performanceScore}%) and SEO gaps (${seoScore}%) can be repaired by transitioning to high-performance Next.js or edge servers to drive conversions.",
+          "updatedAt": "2026-07-03T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    },
+    "business_discovery": {
+      "id": "business_discovery",
+      "name": "Business Discovery Prompt",
+      "category": "Leads Engine",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["city", "industry"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "Formulate lead lists and opportunity scoring paradigms for businesses located in ${city} operating in ${industry}. Predict high-impact target segments.",
+          "updatedAt": "2026-07-03T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    },
+    "research_agent": {
+      "id": "research_agent",
+      "name": "Research Agent Prompt",
+      "category": "Intelligence",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["companyName", "country"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "Gather advanced competitor intelligence and local listing benchmarks for ${companyName} in ${country}. Outline key advantages.",
+          "updatedAt": "2026-07-03T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    },
+    "crm_agent": {
+      "id": "crm_agent",
+      "name": "CRM Agent Prompt",
+      "category": "Sales & CRM",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["leadStatus", "priority"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "Review active pipeline lead logs. For leads with status ${leadStatus} and ${priority} priority, recommend next engagement touchpoints and automatic state transitions.",
+          "updatedAt": "2026-07-03T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    },
+    "campaign_agent": {
+      "id": "campaign_agent",
+      "name": "Campaign Agent Prompt",
+      "category": "Outreach & Campaigns",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["campaignName", "targetChannel"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "Devise high-performance campaign outlines for ${campaignName} targeted towards ${targetChannel}. Draft sequence workflows.",
+          "updatedAt": "2026-07-03T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    },
+    "outreach": {
+      "id": "outreach",
+      "name": "Outreach Prompt",
+      "category": "Outreach & Campaigns",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["contactPerson", "painPoint"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "Craft highly personalized outreach introductions addressing ${contactPerson} regarding their missing responsive layouts and ${painPoint} issues.",
+          "updatedAt": "2026-07-03T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    },
+    "email_generator": {
+      "id": "email_generator",
+      "name": "Email Generator Prompt",
+      "category": "Document Generation",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["leadName", "benefit"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "Generate a compelling warm outreach email to ${leadName}. Highlight our specific SEO diagnostic audit showing a clear ${benefit} path.",
+          "updatedAt": "2026-07-03T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    },
+    "follow_up": {
+      "id": "follow_up",
+      "name": "Follow-up Prompt",
+      "category": "Sales & CRM",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["daysSinceContact", "companyName"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "Draft a proactive follow-up reminder since it has been ${daysSinceContact} days since we contacted ${companyName}. Maintain urgency and low-friction action request.",
+          "updatedAt": "2026-07-03T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    },
+    "market_intelligence": {
+      "id": "market_intelligence",
+      "name": "Market Intelligence Prompt",
+      "category": "Intelligence",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["region", "industry"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "Provide market insights, average agency values, and digital saturation analysis for ${industry} in ${region}.",
+          "updatedAt": "2026-07-03T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    },
+    "analytics": {
+      "id": "analytics",
+      "name": "Analytics Prompt",
+      "category": "Intelligence",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["metricsCount"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "Analyze pipeline aggregate data for ${metricsCount} leads. Highlight regional performance conversion bottlenecks.",
+          "updatedAt": "2026-07-03T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    },
+    "voice_assistant": {
+      "id": "voice_assistant",
+      "name": "Voice Assistant Prompt",
+      "category": "Core System",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["spokenText"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "You are the Voice Assistant. Decode the spoken text: \"${spokenText}\" and map it to a CRM query or dashboard command. Respond concisely.",
+          "updatedAt": "2026-07-03T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    },
+    "daily_briefing": {
+      "id": "daily_briefing",
+      "name": "Daily Briefing Prompt",
+      "category": "Intelligence",
+      "activeVersion": 1,
+      "enabled": true,
+      "variables": ["leads", "memory", "campaigns", "proposals"],
+      "versions": [
+        {
+          "version": 1,
+          "content": "You are the Leadttiva proactive sales chief-of-staff. Use the active workspace details to synthesize a beautiful morning briefing: Leads: ${leads}. Business Memory Records: ${memory}. Active Campaigns: ${campaigns}. Proposals: ${proposals}. Formulate a response inside a JSON object: { \"summary\": \"Concise executive overview of today (under 40 words)\", \"followUpsDue\": [ { \"company\": \"string\", \"contact\": \"string\", \"task\": \"string\", \"priority\": \"string\" } ], \"revenueForecast\": { \"totalPipelineValue\": number, \"weightedForecast\": number, \"status\": \"string\" }, \"trendingMarketOpportunities\": [ { \"title\": \"string\", \"description\": \"string\" } ], \"recommendedAction\": \"string\" }",
+          "updatedAt": "2026-07-04T12:00:00.000Z",
+          "author": "System Admin"
+        }
+      ]
+    }
+  }
+}
